@@ -41,6 +41,10 @@ class TestTokenStream:
 
 
 class TestLexer:
+    def test_ascii_identifiers(self, env):
+        tmpl = env.from_string("{{ name }}|{% if value %}yes{% endif %}")
+        assert tmpl.render(name="x", value=True) == "x|yes"
+
     def test_raw1(self, env):
         tmpl = env.from_string(
             "{% raw %}foo{% endraw %}|{%raw%}{{ bar }}|{% baz %}{%       endraw    %}"
